@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GE2505 Survey — Gender Sensitivity & Safe Spaces</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2044;
+    --blue: #1a4a8a;
+    --accent: #3b82f6;
+    --teal: #0d9488;
+    --gold: #d97706;
+    --purple: #7c3aed;
+    --red: #dc2626;
+    --light: #f0f4ff;
+    --white: #ffffff;
+    --gray: #64748b;
+    --border: #cbd5e1;
+    --bg: #f8faff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: #1e293b;
+    min-height: 100vh;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 50%, #0d2a5a 100%);
+    padding: 3rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(59,130,246,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(13,148,136,0.10);
+  }
+  .hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.18);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 em { font-style: italic; color: #93c5fd; }
+  .hero-sub {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+  }
+
+  /* ── CONSENT BOX ── */
+  .consent-wrap { max-width: 720px; margin: -1.5rem auto 0; padding: 0 1.5rem; }
+  .consent-box {
+    background: #fff;
+    border: 1.5px solid #dbeafe;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px rgba(15,32,68,0.07);
+  }
+  .consent-box h3 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .consent-box p {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+  }
+  .consent-box p:last-child { margin-bottom: 0; }
+  .consent-box strong { color: #1e293b; }
+
+  /* ── MAIN FORM ── */
+  .form-wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  /* ── RESPONDENT CARD ── */
+  .respondent-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(15,32,68,0.05);
+  }
+  .respondent-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px){ .field-grid { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .field select, .field input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: var(--bg);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .field select:focus, .field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  }
+
+  /* ── PART CARDS ── */
+  .part-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(15,32,68,0.05);
+  }
+  .part-header {
+    padding: 1.25rem 1.75rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .part-number {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .part-title { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 0.2rem; }
+  .part-scale {
+    font-size: 0.78rem;
+    color: var(--gray);
+    background: var(--light);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  /* Part color themes */
+  .p1 .part-header { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-bottom: 1.5px solid #bfdbfe; }
+  .p1 .part-number { background: var(--blue); }
+  .p1 .part-title { color: #1e40af; }
+
+  .p2 .part-header { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-bottom: 1.5px solid #bbf7d0; }
+  .p2 .part-number { background: var(--teal); }
+  .p2 .part-title { color: #065f46; }
+
+  .p3 .part-header { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-bottom: 1.5px solid #fde68a; }
+  .p3 .part-number { background: var(--gold); }
+  .p3 .part-title { color: #92400e; }
+
+  .p4 .part-header { background: linear-gradient(135deg, #faf5ff, #ede9fe); border-bottom: 1.5px solid #ddd6fe; }
+  .p4 .part-number { background: var(--purple); }
+  .p4 .part-title { color: #4c1d95; }
+
+  /* ── QUESTION ROWS ── */
+  .questions-body { padding: 0.5rem 0; }
+  .q-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+  }
+  .q-row:last-child { border-bottom: none; }
+  .q-row:hover { background: #f8faff; }
+  .q-num-text { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .q-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gray);
+    min-width: 22px;
+    margin-top: 2px;
+  }
+  .q-text { font-size: 0.9rem; line-height: 1.55; color: #334155; }
+
+  /* ── RADIO SCALE ── */
+  .scale-group {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .scale-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+  }
+  .scale-option input[type="radio"] { display: none; }
+  .scale-btn {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray);
+    transition: all 0.15s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .scale-option:hover .scale-btn {
+    border-color: var(--accent);
+    background: #eff6ff;
+    color: var(--accent);
+  }
+  .scale-option input:checked + .scale-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+    transform: scale(1.08);
+  }
+  /* Part-specific checked colors */
+  .p1 .scale-option input:checked + .scale-btn { background: var(--blue); border-color: var(--blue); box-shadow: 0 2px 8px rgba(26,74,138,0.35); }
+  .p2 .scale-option input:checked + .scale-btn { background: var(--teal); border-color: var(--teal); box-shadow: 0 2px 8px rgba(13,148,136,0.35); }
+  .p3 .scale-option input:checked + .scale-btn { background: var(--gold); border-color: var(--gold); box-shadow: 0 2px 8px rgba(217,119,6,0.35); }
+  .p4 .scale-option input:checked + .scale-btn { background: var(--purple); border-color: var(--purple); box-shadow: 0 2px 8px rgba(124,58,237,0.35); }
+
+  .scale-label { font-size: 0.6rem; color: var(--gray); text-align: center; max-width: 38px; line-height: 1.2; }
+
+  @media(max-width: 600px) {
+    .q-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .scale-btn { width: 34px; height: 34px; font-size: 0.8rem; }
+    .scale-group { gap: 0.3rem; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,250,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+  }
+  .progress-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+  .progress-bar-bg {
+    flex: 1; height: 6px; background: #e2e8f0; border-radius: 10px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal));
+    border-radius: 10px; transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.78rem; color: var(--gray); white-space: nowrap; font-weight: 500; }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-wrap { text-align: center; margin-top: 2rem; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    border: none;
+    padding: 1rem 3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(15,32,68,0.25);
+    letter-spacing: 0.02em;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(15,32,68,0.35); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* ── SUCCESS SCREEN ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--teal), #059669);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    box-shadow: 0 8px 30px rgba(13,148,136,0.3);
+  }
+  .success-screen h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 0.75rem; }
+  .success-screen p { color: var(--gray); line-height: 1.7; }
+
+  /* ── REQUIRED INDICATOR ── */
+  .required { color: var(--red); margin-left: 2px; }
+
+  /* ── VALIDATION ── */
+  .q-row.unanswered { background: #fff5f5; border-left: 3px solid #fca5a5; }
+  .error-msg { text-align: center; color: var(--red); font-size: 0.85rem; margin-top: 1rem; display: none; }
+  .error-msg.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">GE2505 · STI College · Pre-Final Examination</div>
+    <h1>Gender Sensitivity, <em>Cultural Inclusivity</em> &amp; Safe Spaces Survey</h1>
+    <p class="hero-sub">This survey assesses students' perceptions of gender equality, respectful conduct, cultural inclusion, and school safe space climate. Your responses help shape evidence-based recommendations for a better school environment.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">⏱ ~5 minutes</span>
+      <span class="meta-chip">🔒 Fully anonymous</span>
+      <span class="meta-chip">📋 32 questions</span>
+      <span class="meta-chip">📅 AY 2025–2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0 / 32 answered</span>
+  </div>
+</div>
+
+<div class="consent-wrap">
+  <!-- CONSENT -->
+  <div class="consent-box">
+    <h3>📋 Informed Consent Statement</h3>
+    <p>This survey is conducted for academic research on students' perceptions of gender sensitivity, cultural inclusivity, and safe spaces in schools. <strong>Participation is voluntary</strong> — you may choose not to answer any question or stop at any time.</p>
+    <p>All responses are <strong>kept strictly confidential</strong> and used only for educational and research purposes. No names, student numbers, or identifying information will be collected. Results will be reported in summarized form only.</p>
+    <p>Data handling follows the <strong>Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines</strong>, ensuring your privacy is fully protected throughout this research.</p>
+  </div>
+</div>
+
+<div class="form-wrap">
+<form id="surveyForm" novalidate>
+
+  <!-- RESPONDENT DATA -->
+  <div class="respondent-card">
+    <h2>Respondent's Information</h2>
+    <div class="field-grid">
+      <div class="field">
+        <label>Gender <span class="required">*</span></label>
+        <select name="gender" required>
+          <option value="">Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Non-binary</option>
+          <option>LGBTQ+</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Year Level <span class="required">*</span></label>
+        <select name="year_level" required>
+          <option value="">Select year level</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>School Type <span class="required">*</span></label>
+        <select name="school_type" required>
+          <option value="">Select type</option>
+          <option>Private</option>
+          <option>Public</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART I -->
+  <div class="part-card p1">
+    <div class="part-header">
+      <div class="part-number">I</div>
+      <div>
+        <div class="part-title">Gender Equality Beliefs</div>
+        <span class="part-scale">1 = Strongly Disagree &nbsp;·&nbsp; 2 = Disagree &nbsp;·&nbsp; 3 = Neutral &nbsp;·&nbsp; 4 = Agree &nbsp;·&nbsp; 5 = Strongly Agree</span>
+      </div>
+    </div>
+    <div class="questions-body" id="part1">
+    </div>
+  </div>
+
+  <!-- PART II -->
+  <div class="part-card p2">
+    <div class="part-header">
+      <div class="part-number">II</div>
+      <div>
+        <div class="part-title">Respectful Interpersonal Conduct</div>
+        <span class="part-scale">1 = Never &nbsp;·&nbsp; 2 = Rarely &nbsp;·&nbsp; 3 = Sometimes &nbsp;·&nbsp; 4 = Often &nbsp;·&nbsp; 5 = Always</span>
+      </div>
+    </div>
+    <div class="questions-body" id="part2">
+    </div>
+  </div>
+
+  <!-- PART III -->
+  <div class="part-card p3">
+    <div class="part-header">
+      <div class="part-number">III</div>
+      <div>
+        <div class="part-title">Cultural Inclusion and Diversity Competence</div>
+        <span class="part-scale">1 = Never &nbsp;·&nbsp; 2 = Rarely &nbsp;·&nbsp; 3 = Sometimes &nbsp;·&nbsp; 4 = Often &nbsp;·&nbsp; 5 = Always</span>
+      </div>
+    </div>
+    <div class="questions-body" id="part3">
+    </div>
+  </div>
+
+  <!-- PART IV -->
+  <div class="part-card p4">
+    <div class="part-header">
+      <div class="part-number">IV</div>
+      <div>
+        <div class="part-title">School Safe Space Climate</div>
+        <span class="part-scale">1 = Strongly Disagree &nbsp;·&nbsp; 2 = Disagree &nbsp;·&nbsp; 3 = Neutral &nbsp;·&nbsp; 4 = Agree &nbsp;·&nbsp; 5 = Strongly Agree</span>
+      </div>
+    </div>
+    <div class="questions-body" id="part4">
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <p style="font-size:0.83rem;color:var(--gray);margin-bottom:1rem;">Please make sure all questions are answered before submitting.</p>
+    <button type="submit" class="submit-btn">Submit My Response →</button>
+    <p class="error-msg" id="errorMsg">⚠️ Please answer all questions before submitting.</p>
+  </div>
+
+</form>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <h2>Thank you for responding!</h2>
+  <p>Your answers have been recorded. Your participation helps create evidence-based recommendations for a more gender-sensitive and inclusive school environment.</p>
+  <br>
+  <p style="font-size:0.82rem;color:#94a3b8;">Researchers: Santander, Emmanuel C. · Mariano, Zyra M. · Bautista, James Karl J. · Maghari, Carl Johann D. · Pili, John Paul B. · Calungsod, Christian C.</p>
+  <br>
+  <p style="font-size:0.82rem;color:#94a3b8;">GE2505 — STI College · AY 2025–2026</p>
+</div>
+
+</div><!-- end form-wrap -->
+
+<script>
+const questions = {
+  part1: [
+    "Men and women should be equal.",
+    "Men and women have the same rights in our country.",
+    "Gender awareness is important in informing people about gender equality.",
+    "Gender roles influence how society expects different genders to act.",
+    "Gender refers to social roles and expectations shaped by culture.",
+    "I am aware of the rights of women and children under Republic Act 9262.",
+    "People of diverse SOGIESC (e.g., LGBTQ+) deserve equal respect and protection in school.",
+    "I believe human rights are interconnected; one right cannot be fulfilled without others."
+  ],
+  part2: [
+    "I avoid mislabeling people's identities when communicating.",
+    "I avoid jokes or comments that degrade a gender or LGBTQ+ people.",
+    "I challenge or speak up when someone makes a sexist or homophobic remark.",
+    "I speak up if I witness someone being humiliated or discriminated against.",
+    "I avoid stereotyping people based on gender, appearance, or identity.",
+    "I treat classmates respectfully regardless of gender identity or expression.",
+    "I communicate disagreements without insulting or mocking others.",
+    "I reflect on my own biases and how they affect my actions."
+  ],
+  part3: [
+    "I do not make assumptions about a person until I have verified facts.",
+    "I connect easily with people who look different from me.",
+    "I listen to others' beliefs and opinions even when I disagree.",
+    "I try to include people who are culturally different from me in group work.",
+    "I avoid generalizing the behaviors of one person to an entire group.",
+    "I try to learn from people with different experiences and backgrounds.",
+    "I recognize and avoid language that reinforces stereotypes.",
+    "I acknowledge that culture and background affect how people experience school."
+  ],
+  part4: [
+    "I feel safe expressing my identity (beliefs, background, gender expression) in school.",
+    "Students are treated fairly regardless of gender identity or expression.",
+    "Teachers promote equal opportunities for all students regardless of gender.",
+    "Students can report harassment without fear of being blamed or laughed at.",
+    "The school responds seriously to bullying, harassment, or discrimination.",
+    "School rules are applied consistently to all students (not selective).",
+    "Students generally respect diversity in my school.",
+    "I trust school staff to handle sensitive incidents confidentially and fairly."
+  ]
+};
+
+// Build question rows
+function buildPart(partId, qs) {
+  const container = document.getElementById(partId);
+  qs.forEach((qText, idx) => {
+    const qNum = idx + 1;
+    const name = `${partId}_q${qNum}`;
+    const row = document.createElement('div');
+    row.className = 'q-row';
+    row.dataset.name = name;
+
+    // Scale labels for part 1 and 4 (agree/disagree), part 2 and 3 (frequency)
+    const isFreq = partId === 'part2' || partId === 'part3';
+    const labels = isFreq
+      ? ['Never','Rarely','Some-times','Often','Always']
+      : ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
+
+    let scaleHTML = '<div class="scale-group">';
+    for(let v = 1; v <= 5; v++) {
+      scaleHTML += `
+        <label class="scale-option">
+          <input type="radio" name="${name}" value="${v}" required>
+          <div class="scale-btn">${v}</div>
+          <span class="scale-label">${labels[v-1]}</span>
+        </label>`;
+    }
+    scaleHTML += '</div>';
+
+    row.innerHTML = `
+      <div class="q-num-text">
+        <span class="q-num">${qNum}.</span>
+        <span class="q-text">${qText}</span>
+      </div>
+      ${scaleHTML}
+    `;
+    container.appendChild(row);
+  });
+}
+
+buildPart('part1', questions.part1);
+buildPart('part2', questions.part2);
+buildPart('part3', questions.part3);
+buildPart('part4', questions.part4);
+
+// Progress tracking
+const allNames = [];
+['part1','part2','part3','part4'].forEach(p => {
+  questions[p].forEach((_,i) => allNames.push(`${p}_q${i+1}`));
+});
+const total = allNames.length; // 32
+
+function updateProgress() {
+  let answered = 0;
+  allNames.forEach(name => {
+    if(document.querySelector(`input[name="${name}"]:checked`)) answered++;
+  });
+  document.getElementById('progressFill').style.width = (answered/total*100) + '%';
+  document.getElementById('progressText').textContent = `${answered} / ${total} answered`;
+}
+
+document.getElementById('surveyForm').addEventListener('change', updateProgress);
+
+// Submission — collect answers and show summary download
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Validate respondent fields
+  const gender = document.querySelector('[name="gender"]').value;
+  const year = document.querySelector('[name="year_level"]').value;
+  const school = document.querySelector('[name="school_type"]').value;
+
+  let allAnswered = gender && year && school;
+  let unansweredRows = [];
+
+  allNames.forEach(name => {
+    const row = document.querySelector(`[data-name="${name}"]`);
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    if(!checked) {
+      allAnswered = false;
+      if(row) { row.classList.add('unanswered'); unansweredRows.push(row); }
+    } else {
+      if(row) row.classList.remove('unanswered');
+    }
+  });
+
+  const errorMsg = document.getElementById('errorMsg');
+  if(!allAnswered) {
+    errorMsg.classList.add('show');
+    if(unansweredRows.length > 0) unansweredRows[0].scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  errorMsg.classList.remove('show');
+
+  // Collect all data
+  const data = { gender, year_level: year, school_type: school };
+  allNames.forEach(name => {
+    data[name] = document.querySelector(`input[name="${name}"]:checked`).value;
+  });
+
+  // Download as JSON (so they can collect responses)
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `response_${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+
+  // Show success
+  document.getElementById('surveyForm').style.display = 'none';
+  const success = document.getElementById('successScreen');
+  success.classList.add('show');
+  success.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
